@@ -1,19 +1,113 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="An interactive class project: who benefits, how strong is the evidence, and who pays?"><title>The Innovation Audit</title>
-<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b14">
+<title>WHO PAYS? — An Innovation Journey</title>
+<style>
+:root{--bg:#080b14;--panel:#101827;--muted:#9aa8bd;--white:#f4f7fb;--cyan:#62e6ef;--orange:#ffb36b;--pink:#ff6c91;--green:#7ee0b2}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3150 0%,#080b14 52%);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}.app{max-width:620px;margin:auto;min-height:100svh;position:relative;overflow:hidden;padding:20px 20px 34px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.18em;color:#9eb0c8;text-transform:uppercase}.brand{font-weight:800;color:#fff}.progress{height:3px;background:#263448;border-radius:5px;margin:17px 0 28px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--orange));transition:width .5s}
+.screen{display:none;animation:rise .55s ease both}.screen.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kicker{font-size:11px;letter-spacing:.22em;color:var(--cyan);font-weight:800;text-transform:uppercase;margin:0 0 13px}
+h1{font-size:clamp(42px,12vw,70px);line-height:.94;letter-spacing:-.065em;margin:0 0 18px;font-weight:900}h2{font-size:clamp(30px,8vw,46px);line-height:1;letter-spacing:-.05em;margin:0 0 14px}p{color:#b6c2d3;line-height:1.55;font-size:15px}
+.hero-art{height:245px;border-radius:24px;margin:25px 0;position:relative;overflow:hidden;background:linear-gradient(145deg,#12243a,#090e19 70%);border:1px solid #27364b}
+.hero-art:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#45dce7 0%,#247b9d 18%,transparent 68%);filter:blur(12px);opacity:.55;right:-35px;top:-90px}
+.market{position:absolute;inset:22px;display:flex;align-items:end;gap:7px;opacity:.9}.market i{display:block;flex:1;border-radius:5px 5px 1px 1px;background:linear-gradient(0deg,#1e7791,#6de5e9);box-shadow:0 0 18px #39c9dc55;animation:pulse 2s infinite alternate}.market i:nth-child(3n){background:linear-gradient(0deg,#9c4d6b,#ff7597)}.market i:nth-child(2n){animation-delay:.5s}@keyframes pulse{to{filter:brightness(1.5);transform:scaleY(1.05);transform-origin:bottom}}
+.orb{position:absolute;width:130px;height:130px;border:1px solid #8df6f5aa;border-radius:50%;right:28px;top:42px;box-shadow:0 0 35px #42d9e055,inset 0 0 35px #42d9e033}.orb:after{content:"";position:absolute;inset:18px;border:1px dashed #8df6f588;border-radius:50%}
+.statline{display:flex;gap:10px;margin:18px 0}.stat{flex:1;background:#111c2b;border:1px solid #25364c;padding:13px;border-radius:15px}.stat b{display:block;font-size:21px}.stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.primary{width:100%;border:0;border-radius:15px;padding:17px 18px;background:linear-gradient(100deg,#5be0e9,#91f1d0);color:#06131c;font-weight:900;font-size:15px;box-shadow:0 10px 30px #52dce533;transition:transform .15s}.primary:active,.choice:active{transform:scale(.98)}
+.secondary{width:100%;border:1px solid #35465d;border-radius:15px;padding:14px;background:#101827;color:#dce7f4;font-weight:700;margin-top:10px}
+.choice{width:100%;text-align:left;border:1px solid #2a3b52;background:linear-gradient(130deg,#111c2b,#0d1421);padding:17px;border-radius:17px;margin:8px 0;display:block;transition:.2s}.choice:hover{border-color:var(--cyan);background:#142537}.choice strong{display:block;font-size:16px;margin-bottom:5px}.choice small{display:block;color:#9eacc0;line-height:1.4;font-size:13px}.choice .tag{float:right;font-size:10px;letter-spacing:.1em;color:var(--cyan);text-transform:uppercase}
+.scene{border-radius:22px;min-height:180px;margin:20px 0;padding:20px;position:relative;overflow:hidden;background:linear-gradient(145deg,#15263b,#0c111d);border:1px solid #2a3c52}.scene.trade{background:radial-gradient(circle at 80% 20%,#692e48 0,#182039 38%,#0b111e 80%)}.scene.ar{background:radial-gradient(circle at 80% 20%,#176b72 0,#17273c 40%,#0b111e 80%)}
+.scene .big{font-size:45px;font-weight:900;letter-spacing:-.06em}.scene .sub{font-size:11px;letter-spacing:.15em;color:#a8b7cb;text-transform:uppercase}.ticker{display:flex;justify-content:space-between;border-top:1px solid #ffffff22;padding:10px 0 0;margin-top:15px;font-variant-numeric:tabular-nums;font-size:13px}.ticker b{color:var(--green)}
+.timer{height:5px;background:#28394d;border-radius:10px;margin:14px 0 20px;overflow:hidden}.timer span{display:block;height:100%;width:100%;background:var(--orange);transition:width .3s}
+.feedback{border:1px solid #34465b;background:#111d2c;border-radius:18px;padding:18px;margin:18px 0}.feedback .label{font-size:10px;letter-spacing:.18em;color:var(--orange);font-weight:900;text-transform:uppercase}.feedback p{margin:8px 0 0}
+.meter{margin:17px 0}.meterhead{display:flex;justify-content:space-between;font-size:12px;color:#bac8d9;margin-bottom:7px}.track{height:8px;background:#253246;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;transition:width .8s}.fill.benefit{background:linear-gradient(90deg,#4dd7df,#7ce7bb)}.fill.cost{background:linear-gradient(90deg,#ffbd74,#ff6f91)}
+.finalmark{font-size:64px;line-height:1;margin:20px 0}.smallnote{font-size:11px;color:#75869c;line-height:1.5;margin-top:18px}
+.footer{margin-top:30px;text-align:center;color:#64758b;font-size:10px;letter-spacing:.12em}
+.pill{display:inline-block;border:1px solid #38536b;border-radius:99px;padding:7px 11px;color:#9deef0;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin:0 5px 5px 0}
+@media(min-width:600px){.app{padding-top:28px}.hero-art{height:285px}}
+</style>
 </head>
 <body>
-<header class="top"><a class="brand" href="#home">THE INNOVATION AUDIT</a><nav><a href="#race">Speed race</a><a href="#roles">Walk in their shoes</a><a href="#audit">Your audit</a></nav></header>
-<main>
-<section class="hero" id="home"><p class="eyebrow">RHET 1020 · WHO WINS? WHO PAYS?</p><h1>Progress has a<br><em>price.</em></h1><p class="intro">Two technologies. One question: when innovation moves forward, who actually benefits—and who quietly pays?</p><div class="hero-actions"><a class="button" href="#race">Start the experience ↓</a><span>3 interactive experiments · No sign-in</span></div><div class="hero-note"><span>01 / AI STOCK TRADING</span><span>02 / AR SMART GLASSES</span><span>03 / YOUR TECHNOLOGY</span></div></section>
-<section class="section" id="race"><div class="section-head"><p class="eyebrow">01 — PLAY THE MARKET</p><h2>The speed race</h2><p>In continuous trading, orders are matched as they arrive. In a frequent batch auction, orders are collected briefly and matched together at one price. This is an <strong>illustration</strong>, not a market simulator or empirical result.</p></div>
-<div class="game card"><div class="game-top"><div><span class="mini-label">ROUND <b id="round">1</b> / 5</span><h3 id="gameTitle">Continuous trading</h3></div><span class="pill" id="modePill">FASTEST WINS</span></div><p id="gameDesc">Try to submit your order before the computer. Each round, the computer has a tiny speed advantage.</p><div class="race-track"><div class="track-labels"><span>You</span><span>Computer</span></div><div class="lane"><div class="runner you" id="youRunner">YOU</div></div><div class="lane"><div class="runner rival" id="rivalRunner">BOT</div></div></div><div class="game-controls"><button class="button" id="startBtn">Start round</button><button class="button secondary" id="orderBtn" disabled>Submit order</button><button class="text-button" id="resetGame">Reset</button></div><p class="game-result" id="gameResult" aria-live="polite">Press “Start round” when ready.</p><div class="score-row"><span>Your wins <b id="youScore">0</b></span><span>Computer wins <b id="botScore">0</b></span><span>Batch rounds <b id="batchScore">—</b></span></div><div class="switch-row"><label for="modeSelect">Market design</label><select id="modeSelect"><option value="continuous">Continuous trading</option><option value="batch">Frequent batch auction</option></select></div><p class="small-note">The timing and outcomes are intentionally simplified to demonstrate the concept; they are not predictions about actual trading.</p></div>
-</section>
-<section class="section alt" id="roles"><div class="section-head"><p class="eyebrow">02 — CHANGE YOUR POINT OF VIEW</p><h2>Walk in their shoes</h2><p>Choose a role. The same technology can look very different depending on where you stand.</p></div><div class="role-layout"><div class="role-list" role="tablist" aria-label="Choose a role"><button class="role-tab active" data-role="fund" role="tab">Hedge fund</button><button class="role-tab" data-role="investor" role="tab">Ordinary investor</button><button class="role-tab" data-role="patient" role="tab">Surgery patient</button><button class="role-tab" data-role="access" role="tab">Person with visual impairment</button><button class="role-tab" data-role="wearer" role="tab">Smart-glasses wearer</button><button class="role-tab" data-role="bystander" role="tab">Bystander</button></div><article class="role-card card" aria-live="polite"><p class="eyebrow" id="roleDomain">AI STOCK TRADING</p><h3 id="roleTitle">Hedge fund</h3><div class="role-columns"><div><span class="mini-label">WHO BENEFITS?</span><p id="roleBenefit"></p></div><div><span class="mini-label">WHO PAYS?</span><p id="roleCost"></p></div></div><div class="evidence"><span class="mini-label">HOW STRONG IS THE EVIDENCE?</span><p id="roleEvidence"></p></div><p class="role-verdict" id="roleVerdict"></p><p class="small-note" id="roleSource"></p></article></div></section>
-<section class="section" id="audit"><div class="section-head"><p class="eyebrow">03 — TAKE IT WITH YOU</p><h2>Run your own audit</h2><p>Choose a technology you use. Think beyond its advertised upside.</p></div><form class="audit-form card" id="auditForm"><label>Technology<input id="technology" maxlength="100" placeholder="e.g. recommendation algorithms" required></label><label>Who benefits most?<textarea id="benefit" rows="2" placeholder="Which people or groups gain?" required></textarea></label><label>How strong is the evidence?<select id="evidenceSelect" required><option value="">Choose one…</option><option>Measured results from strong studies</option><option>Some evidence, but limited or early</option><option>Mostly claims or expectations</option><option>I’m not sure yet</option></select></label><label>Who might pay the cost—even without opting in?<textarea id="cost" rows="2" placeholder="People, communities, or systems affected" required></textarea></label><button class="button" type="submit">Generate my audit</button></form><div class="verdict-card card" id="verdictCard" hidden><p class="eyebrow">YOUR INNOVATION AUDIT</p><h3 id="verdictTitle"></h3><div class="verdict-grid"><div><span class="mini-label">BENEFIT</span><p id="outBenefit"></p></div><div><span class="mini-label">EVIDENCE</span><p id="outEvidence"></p></div><div><span class="mini-label">COST</span><p id="outCost"></p></div></div><p class="small-note">This is a reflection prompt based on your answers, not an independent assessment of the technology.</p><button class="button secondary" id="copyBtn" type="button">Copy my audit</button><span id="copyStatus" aria-live="polite"></span></div></section>
-<section class="closing"><p class="eyebrow">THE QUESTION TO KEEP</p><h2>Who benefits?<br>How strong is the evidence?<br><em>Who pays?</em></h2><p>Don’t judge an innovation by its upside alone.</p></section>
-</main><footer><span>THE INNOVATION AUDIT · RHET 1020</span><span>Based on the presentation by Youanes Attia & Marc Gorgy</span></footer><script src="script.js"></script>
+<main class="app">
+  <div class="top"><span class="brand">FIELD TEST / 01</span><span id="chapter">THE INVITATION</span></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+
+  <section class="screen active" id="s0">
+    <p class="kicker">A 4-minute interactive experience</p>
+    <h1>WHO<br><span style="color:var(--cyan)">PAYS?</span></h1>
+    <p>Every breakthrough promises a better future. But every innovation moves the costs somewhere.</p>
+    <div class="hero-art"><div class="orb"></div><div class="market" id="bars"></div></div>
+    <div class="statline"><div class="stat"><b>02</b><span>technologies</span></div><div class="stat"><b>06</b><span>decisions</span></div><div class="stat"><b>01</b><span>you decide</span></div></div>
+    <p style="font-size:13px">Put yourself inside the system. Make the calls. Then discover who benefits—and who carries the cost.</p>
+    <button class="primary" onclick="go(1)">ENTER THE EXPERIENCE ↗</button>
+    <div class="footer">NO RIGHT ANSWERS. ONLY CONSEQUENCES.</div>
+  </section>
+
+  <section class="screen" id="s1">
+    <p class="kicker">Chapter 01 / The speed race</p><h2>THE MARKET<br>DOESN'T WAIT.</h2>
+    <p>You manage an AI-powered trading firm. A market-moving announcement is about to hit. Your system can react in milliseconds.</p>
+    <div class="scene trade"><div class="sub">MARKET FEED / LIVE SIMULATION</div><div class="big" id="price">$104.20</div><div class="ticker"><span>EXECUTION WINDOW</span><b id="speed">00:00.008</b></div><div class="ticker"><span>YOUR ADVANTAGE</span><b>MICROSECONDS</b></div></div>
+    <p>Choose your strategy.</p>
+    <button class="choice" onclick="pick('trade','fast')"><span class="tag">OPTION A</span><strong>Buy speed at any cost</strong><small>Invest in faster infrastructure. Win the race—but only firms that can afford it can compete.</small></button>
+    <button class="choice" onclick="pick('trade','fair')"><span class="tag">OPTION B</span><strong>Slow the race down</strong><small>Support batch auctions. Orders are grouped into tiny time windows, reducing the advantage of being first.</small></button>
+    <div class="smallnote">SIMULATION — illustrative choices, not financial advice or a prediction of real markets.</div>
+  </section>
+
+  <section class="screen" id="s2">
+    <p class="kicker">The consequence</p><h2 id="tradeTitle">YOU WON THE RACE.</h2>
+    <div class="scene trade"><div class="sub">SYSTEM OUTCOME</div><div class="big" id="tradeScore">+18%</div><div class="ticker"><span>WHO GAINS?</span><b id="tradeGain">Fast firms</b></div></div>
+    <div class="feedback"><div class="label">LOOK CLOSER</div><p id="tradeText"></p></div>
+    <p>Speed can create efficiency. But when speed becomes the advantage, fairness becomes a different question: <strong>is the market equally accessible?</strong></p>
+    <button class="primary" onclick="go(3)">NEXT: STEP INTO THE GLASSES ↗</button>
+  </section>
+
+  <section class="screen" id="s3">
+    <p class="kicker">Chapter 02 / The augmented world</p><h2>SEE MORE.<br>NOTICE LESS?</h2>
+    <p>You are testing smart glasses with live AI overlays. The product can help a surgeon, translate a sign, or guide someone through an unfamiliar place.</p>
+    <div class="scene ar"><div class="sub">YOUR VIEW / AR LAYER ACTIVE</div><div class="big" style="font-size:37px">WORLD+</div><div class="ticker"><span>OBJECT RECOGNITION</span><b>ACTIVE</b></div><div class="ticker"><span>CAMERA</span><b>SCANNING</b></div></div>
+    <p>A new feature is ready. What do you prioritize?</p>
+    <button class="choice" onclick="pick('ar','help')"><span class="tag">OPTION A</span><strong>Build for critical help</strong><small>Prioritize medical guidance and accessibility. Focus on high-value uses, with careful testing.</small></button>
+    <button class="choice" onclick="pick('ar','social')"><span class="tag">OPTION B</span><strong>Make it always-on and social</strong><small>Prioritize convenience and constant capture. More features—but more bystander privacy concerns.</small></button>
+  </section>
+
+  <section class="screen" id="s4">
+    <p class="kicker">The consequence</p><h2 id="arTitle">A POWERFUL TOOL.</h2>
+    <div class="scene ar"><div class="sub">SYSTEM OUTCOME</div><div class="big" id="arScore">+ACCESS</div><div class="ticker"><span>WHO GAINS?</span><b id="arGain">Patients & users</b></div></div>
+    <div class="feedback"><div class="label">LOOK CLOSER</div><p id="arText"></p></div>
+    <p>One person's useful interface can become another person's unwanted recording. The user is not the only person affected.</p>
+    <button class="primary" onclick="go(5)">FINAL CHAPTER: THE AUDIT ↗</button>
+  </section>
+
+  <section class="screen" id="s5">
+    <p class="kicker">Final chapter / Your innovation audit</p><h2>WHO WINS?<br>WHO PAYS?</h2>
+    <p>Your decisions reveal what you prioritized. They don't prove one technology is good or bad. They reveal what your version of progress leaves out.</p>
+    <div class="feedback"><div class="label">YOUR DECISION TRAIL</div><p id="trail"></p></div>
+    <div class="meter"><div class="meterhead"><span>BENEFITS YOU PRIORITIZED</span><b id="benefitNum">0/2</b></div><div class="track"><div class="fill benefit" id="benefitFill" style="width:0%"></div></div></div>
+    <div class="meter"><div class="meterhead"><span>COSTS YOU TOOK SERIOUSLY</span><b id="costNum">0/2</b></div><div class="track"><div class="fill cost" id="costFill" style="width:0%"></div></div></div>
+    <div class="finalmark" id="finalEmoji">◈</div>
+    <h2 id="finalTitle" style="font-size:29px">INNOVATION IS A CHOICE.</h2>
+    <p id="finalText"></p>
+    <p style="font-size:14px;color:#e3edf8;font-weight:700">Before calling something innovative, ask:</p>
+    <div><span class="pill">Who benefits?</span><span class="pill">Who pays?</span><span class="pill">What evidence?</span></div>
+    <button class="primary" onclick="restart()">REPLAY THE JOURNEY ↻</button>
+    <div class="smallnote">The scenarios are simplified teaching simulations. Real-world outcomes depend on design, regulation, evidence, and context.</div>
+  </section>
+  <div class="footer">WHO PAYS? · THE INNOVATION AUDIT</div>
+</main>
+<script>
+let choices={trade:null,ar:null};
+const labels={trade:{fast:"Bought speed",fair:"Slowed the race"},ar:{help:"Prioritized critical help",social:"Prioritized always-on features"}};
+function buildBars(){let el=document.getElementById('bars');for(let i=0;i<18;i++){let b=document.createElement('i');b.style.height=(25+Math.random()*68)+'%';b.style.animationDelay=(Math.random()*1.5)+'s';el.appendChild(b)}}
+buildBars();
+function go(n){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('s'+n).classList.add('active');document.getElementById('bar').style.width=([0,15,32,48,66,84][n]||100)+'%';document.getElementById('chapter').textContent=({0:'THE INVITATION',1:'THE SPEED RACE',2:'THE CONSEQUENCE',3:'THE AUGMENTED WORLD',4:'THE CONSEQUENCE',5:'THE AUDIT'})[n];window.scrollTo(0,0)}
+function pick(kind,val){choices[kind]=val;if(kind==='trade'){if(val==='fast'){document.getElementById('tradeTitle').textContent='YOU WON THE RACE.';document.getElementById('tradeScore').textContent='+18%';document.getElementById('tradeGain').textContent='Well-funded firms';document.getElementById('tradeText').textContent='Your firm gains an edge, but smaller participants may struggle to compete. The speed arms race can shift resources toward infrastructure instead of better information. The market may be faster without being fairer.'}else{document.getElementById('tradeTitle').textContent='YOU CHANGED THE RULES.';document.getElementById('tradeScore').textContent='FAIRER';document.getElementById('tradeGain').textContent='More market participants';document.getElementById('tradeText').textContent='Batching orders can reduce the payoff from tiny speed differences. It may make access fairer, but it does not remove every market risk or guarantee better outcomes.'}go(2)}else{if(val==='help'){document.getElementById('arTitle').textContent='A TOOL WITH A PURPOSE.';document.getElementById('arScore').textContent='+ACCESS';document.getElementById('arGain').textContent='Patients & users';document.getElementById('arText').textContent='Medical and accessibility uses could create meaningful benefits. But evidence must be tested carefully: a promising demo is not proof of reliable performance in every real-world setting.'}else{document.getElementById('arTitle').textContent='CONVENIENCE HAS A SHADOW.';document.getElementById('arScore').textContent='PRIVACY';document.getElementById('arGain').textContent='Users & platforms';document.getElementById('arText').textContent='Always-on features may make the product convenient and valuable. But people nearby may be captured without meaningful choice. Social acceptance and privacy become part of the product’s real cost.'}go(4)}}
+function finish(){let b=(choices.trade==='fast'?1:0)+(choices.ar==='social'?1:0);let c=(choices.trade==='fair'?1:0)+(choices.ar==='help'?1:0);document.getElementById('trail').textContent=labels.trade[choices.trade]+'. '+labels.ar[choices.ar]+'.';document.getElementById('benefitNum').textContent=b+'/2';document.getElementById('benefitFill').style.width=(b*50)+'%';document.getElementById('costNum').textContent=c+'/2';document.getElementById('costFill').style.width=(c*50)+'%';let title,txt,emo;if(c===2){title='YOU LOOKED BEYOND THE USER.';txt='You prioritized fairness and high-stakes usefulness. Keep asking whether the evidence supports the promise—and whose interests still need protection.';emo='✦'}else if(c===1){title='YOU SAW ONE SIDE OF THE SYSTEM.';txt='You made a trade-off. That is the point: every design decision distributes benefits and costs. A responsible audit makes the less-visible side count.';emo='◈'}else{title='YOU CHASED THE ADVANTAGE.';txt='You prioritized speed and convenience. Those can be real benefits—but an innovation audit asks whether the people bearing the costs had a say.';emo='⚡'}document.getElementById('finalTitle').textContent=title;document.getElementById('finalText').textContent=txt;document.getElementById('finalEmoji').textContent=emo;go(5)}
+document.querySelector('#s4 .primary').addEventListener('click',finish);
+function restart(){choices={trade:null,ar:null};go(0)}
+</script>
 </body></html>
